@@ -68,7 +68,6 @@ export default function App() {
     (semester==='All semesters'||String(s.semester)===semester)
   );
   const gradeData = ['A+','A','B','C','D','F'].map(g=>({name:g,value:assessed.filter(p=>p.grade===g).length})).filter(x=>x.value);
-  const deptData = departments.map(d=>({name:d.replace('Computer Science','Comp. Sci.').replace('Software Engineering','Software Eng.'),average:Math.round(average(performance.filter(p=>p.department===d&&p.subjects).map(p=>p.score))*10)/10})).filter(x=>x.average>0);
   const deptData = departments.map(d=>({name:d.replace('Computer Science','Comp. Sci.').replace('Software Engineering','Software Eng.'),
     average:Math.round(average(performance.filter(p=>p.department===d&&p.subjects).map(p=>p.score))*10)/10}))
     .filter(x=>x.average>0);
